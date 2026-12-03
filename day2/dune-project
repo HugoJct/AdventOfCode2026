@@ -1,0 +1,22 @@
+(lang dune 3.12)
+
+(name day2)
+
+(generate_opam_files true)
+
+(source
+ (github HugoJct/AdventOfCode2026))
+
+(authors "Hugo Jacotot")
+
+(maintainers "Hugo Jacotot")
+
+(license MIT)
+
+(package
+ (name day2)
+ (synopsis "AoC 2026")
+ (description "Hugo Jacotot's solutions for Advent Of Code 2026")
+ (depends ocaml dune))
+
+; See the complete stanza docs at https://dune.readthedocs.io/en/stable/dune-files.html#dune-project
