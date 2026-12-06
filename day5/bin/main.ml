@@ -83,7 +83,23 @@ let part1 instructions =
         (* List.iter (fun x -> print_int x ; print_string " ") !values; *)
         List.fold_left (fun acc x -> acc + x) 0 !values;;
 
+let part2 instructions = 
+        let values = ref [] in 
+        let rec aux value instr =
+                let new_val = (apply (instr::[]) value) in 
+                if (String.length (string_of_int new_val)) <= 4 && not (List.exists (fun x -> x = new_val) !values)
+                then (
+                        values := (new_val::(!values)) ; 
+                        print_int new_val ; print_newline () ;
+                        (List.iter (fun v -> (aux new_val v) ) instructions) 
+                ) 
+                (* else (print_string "too big " ; print_int new_val ; print_newline ()) *)
+        in 
+        (List.iter (fun v -> (aux 0 v) ) instructions) ; 
+        List.fold_left (fun acc x -> acc + x) 0 !values;;
+
 let () = 
         let instructions = (parse_line (List.hd (parse_file "res/input.txt"))) in
-        print_int (part1 instructions); print_newline ();;
+        print_int (part1 instructions); print_newline (); 
+        print_int (part2 instructions); print_newline ();;
 
