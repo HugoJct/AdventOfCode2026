@@ -18,9 +18,7 @@ let parse_file filepath =
                 match tryread () with
                         | Some a -> get_lines (a::acc)
                         | None -> close_in file ; List.rev acc in
-        get_lines [];;
-
-let parse_line line =
+        get_lines [];; let parse_line line =
         let rec aux ls acc =
         match ls with 
         | '['::n::']'::l -> (aux l (Append(int_of_string (String.make 1 n))::acc))
@@ -90,7 +88,7 @@ let part2 instructions =
                 if (String.length (string_of_int new_val)) <= 4 && not (List.exists (fun x -> x = new_val) !values)
                 then (
                         values := (new_val::(!values)) ; 
-                        print_int new_val ; print_newline () ;
+                        (* print_int new_val ; print_newline () ; *)
                         (List.iter (fun v -> (aux new_val v) ) instructions) 
                 ) 
                 (* else (print_string "too big " ; print_int new_val ; print_newline ()) *)
